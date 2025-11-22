@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Page</title>
+</head>
+<body>
+
+  <header>
+    <h1>Trainers list</h1>
+    
+  </header>
+
+  <main>
+        <table>
+            <thead>
+                <tr>
+                <th>Name</th>
+                <th>Exp</th>
+                <th>Email</th>
+                <th>Image</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for trainer in trainer %}
+            <tr>
+                <td>{{trainer.Frist_name}} {{trainer.Last_name}}</td>
+                <td>{{trainer.experience}}</td>
+                <td>{{trainer.email}}</td>
+                <td> <a href ={{trainer.image.url}} /> <img width="100" src="{{trainer.image.url}}" alt="Logo" /></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 My Website</p>
+  </footer>
+
+</body>
+</html>
+
